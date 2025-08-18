@@ -3,26 +3,15 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: 'Deployment environment'
-        required: true
-        default: 'staging'
-        type: choice
-        options:
-        - staging
-        - production
-      message:
-        description: 'Custom message'
+        description: 'Environment'
         required: false
-        type: string
+        default: 'staging'
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
-      - name: Echo inputs
-        run: |
-          echo "Environment: ${{ github.event.inputs.environment }}"
-          echo "Message: ${{ github.event.inputs.message }}"
+      - name: Echo
+        run: echo "Workflow triggered from Azure Function!"
